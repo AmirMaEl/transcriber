@@ -1,0 +1,21 @@
+# Core UI
+PyQt6>=6.4.0
+
+# Transcription — installs CTranslate2 automatically
+faster-whisper>=1.0.0
+
+# Microphone recording
+sounddevice>=0.4.6
+scipy>=1.10.0
+numpy>=1.24.0
+
+# Ollama streaming HTTP
+requests>=2.28.0
+
+# CUDA runtime libraries for GPU transcription (Linux x86_64).
+# faster-whisper/CTranslate2 4.x loads these at runtime via main.py's
+# _preload_cuda_libs(). On CPU-only boxes these wheels install but are unused.
+# On Windows/macOS these markers skip the install (faster-whisper uses the
+# bundled CUDA DLLs on Windows, CPU only on macOS).
+nvidia-cublas-cu12>=12.4; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cudnn-cu12>=9.0,<10; platform_system == "Linux" and platform_machine == "x86_64"

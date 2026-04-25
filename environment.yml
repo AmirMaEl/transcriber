@@ -1,0 +1,25 @@
+name: transcriber
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pyqt>=6.4        # Qt 6 + PyQt6 bindings
+  - portaudio        # native lib for sounddevice (avoids apt install)
+  - python-sounddevice
+  # --- Linux mic bridge (no-op if env is solved on Windows/macOS) -----------
+  # conda-forge portaudio on Linux is built with ALSA only, so the WSL/Wayland
+  # PulseAudio mic is invisible. The two packages below provide the ALSA->Pulse
+  # plugin. Pair with a ~/.asoundrc that routes "default" to "pulse" — see
+  # README for the exact file. These packages are linux-only on conda-forge;
+  # if you're on Windows/macOS, remove these two lines.
+  - alsa-plugins
+  - pulseaudio-client
+  - numpy
+  - scipy
+  - requests
+  - pip
+  - pip:
+      - faster-whisper>=1.0.0
+      # CUDA runtime libs (Linux x86_64 only; preloaded by main.py).
+      - "nvidia-cublas-cu12>=12.4 ; platform_system == 'Linux' and platform_machine == 'x86_64'"
+      - "nvidia-cudnn-cu12>=9.0,<10 ; platform_system == 'Linux' and platform_machine == 'x86_64'"

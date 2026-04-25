@@ -1,0 +1,49 @@
+# Claude Code workspace
+.claude/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Test / type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local logs and recordings
+*.log
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.flac
+*.ogg
+
+# Hugging Face / model caches (in case they end up in-tree)
+.cache/
+hf_cache/
